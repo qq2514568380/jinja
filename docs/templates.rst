@@ -1282,6 +1282,40 @@ Jinja allows basic expressions everywhere.  These work very similarly to
 regular Python; even if you're not working with Python
 you should feel comfortable with it.
 
+Operator Precedence
+~~~~~~~~~~~~~~~~~~~
+
+Operators are evaluated according to the following precedence, from highest
+to lowest:
+
+* Attribute access (``.``), item access (``[]``), and calls (``()``)
+* Unary ``+`` and ``-``
+* Exponentiation (``**``)
+* Multiplication, division, floor division, and remainder (``*``, ``/``,
+  ``//``, ``%``)
+* Addition and subtraction (``+``, ``-``)
+* String concatenation (``~``)
+* Comparisons (``==``, ``!=``, ``>``, ``>=``, ``<``, ``<=``, ``in``, and
+  ``not in``)
+* ``not``
+* ``and``
+* ``or``
+* Conditional expressions (``value if condition else other``)
+
+Binary operators at the same precedence level group from left to right.
+Comparisons can be chained, as in ``1 < value < 10``, and conditional
+expressions group through the ``else`` branch.
+
+Use parentheses to make the intended order explicit. Jinja's precedence is
+similar to Python's in many cases, but it differs in some details. For
+example, unary ``-`` binds more tightly than ``**`` in Jinja, and chained
+exponentiation is evaluated from left to right, as described below.
+
+Filters (``|``) and tests (``is``) apply to the expression immediately before
+them. For example, ``{{ 1 + "2" | int }}`` is equivalent to
+``{{ 1 + ("2" | int) }}``, while ``{{ -value | abs }}`` applies ``abs`` to
+``-value``.
+
 Literals
 ~~~~~~~~
 
